@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSite, siteTitle } from '../lib/site';
+
+const site = await getSite();
+---
+
+<Layout title={siteTitle('About', site)}>
+  <section class="page-header">
+    <div class="wrap">
+      <span class="eyebrow">About</span>
+      <h1>A simple base for future websites.</h1>
+      <p>
+        This page is intentionally generic. Use it to introduce a real company,
+        practitioner, venue, or project when this starter becomes a live site.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="content">
+        <h2>What to customize</h2>
+        <p>
+          Replace this copy with the story, values, and proof points for the
+          next website. Keep the structure if it fits, or reshape the page as
+          the project grows.
+        </p>
+        <h2>Why this starter exists</h2>
+        <p>
+          The original project has been pared back to reusable routes,
+          components, and content patterns so it can be a clean foundation
+          instead of a finished niche website.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

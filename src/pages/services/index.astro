@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { getSite, siteTitle } from '../../lib/site';
+
+const site = await getSite();
+const services = (await getCollection('services')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Layout title={siteTitle('Services', site)}>
+  <section class="page-header">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h1>Starter service pages.</h1>
+      <p>
+        These placeholder services demonstrate a reusable content collection and
+        dynamic detail routes.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap card-grid">
+      {
+        services.map((service) => (
+          <article class="card">
+            <h2>
+              <a href={`/services/${service.id}`}>{service.data.name}</a>
+            </h2>
+            <p>{service.data.description}</p>
+            <a href={`/services/${service.id}`}>Read more</a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

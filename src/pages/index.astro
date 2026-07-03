@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { getSite, siteTitle } from '../lib/site';
+
+const site = await getSite();
+const services = (await getCollection('services')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Layout title={siteTitle('Home', site)}>
+  <section class="hero-section">
+    <div class="wrap">
+      <span class="eyebrow">Astro starter</span>
+      <h1>Hello world.</h1>
+      <p>
+        A clean, reusable website base with common pages, placeholder services,
+        and a small styling system ready for your next small business site.
+      </p>
+      <div class="actions">
+        <a href="/services" class="button button-primary">View services</a>
+        <a href="/about" class="button button-ghost">About this starter</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What is included</span>
+        <h2>A practical starting point</h2>
+        <p>
+          Keep the routes, content collections, and deployment tooling. Replace
+          the placeholder copy with the next project.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article>
+          <h3>Common pages</h3>
+          <p>Homepage, about, contact, services, and service detail routes are ready to adapt.</p>
+        </article>
+        <article>
+          <h3>Content files</h3>
+          <p>Service pages are powered by simple markdown files and a small schema.</p>
+        </article>
+        <article>
+          <h3>Deployment ready</h3>
+          <p>Bun scripts, Tailwind, DaisyUI, sitemap, and Cloudflare output stay in place.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="wrap">
+      <div class="split">
+        <div class="section-head">
+          <span class="eyebrow">Starter services</span>
+          <h2>Placeholder content with real routes</h2>
+          <p>
+            The cards below come from markdown content files, so future service
+            sites can change content without rewriting page structure.
+          </p>
+        </div>
+        <a href="/services" class="button button-ghost">See all services</a>
+      </div>
+      <div class="card-grid">
+        {
+          services.map((service) => (
+            <article class="card">
+              <h3>
+                <a href={`/services/${service.id}`}>{service.data.name}</a>
+              </h3>
+              <p>{service.data.description}</p>
+              <a href={`/services/${service.id}`}>Read more</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Ready for the next project?</h2>
+      <p>Start here, replace the placeholders, and ship a focused small website.</p>
+      <a href={`mailto:${site.email}`} class="button button-light">Say hello</a>
+    </div>
+  </section>
+</Layout>

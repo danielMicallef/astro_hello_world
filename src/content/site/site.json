@@ -1,0 +1,9 @@
+{
+  "name": "Hello World",
+  "brand": "Hello World",
+  "tagline": "A clean Astro starter for small websites.",
+  "title": "Hello World — Astro Starter",
+  "email": "hello@example.com",
+  "copyright": "Hello World",
+  "theme": "starter"
+}

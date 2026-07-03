@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import { getSite, siteTitle } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+
+  return Promise.all(
+    services.map(async (entry) => {
+      const { Content } = await render(entry);
+      return {
+        params: { slug: entry.id },
+        props: { entry, Content },
+      };
+    }),
+  );
+}
+
+const { entry, Content } = Astro.props;
+const site = await getSite();
+const { name, description, summary } = entry.data;
+---
+
+<Layout title={siteTitle(name, site)}>
+  <section class="page-header">
+    <div class="wrap">
+      <a href="/services" class="eyebrow">All services</a>
+      <h1>{name}</h1>
+      <p>{summary ?? description}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="content">
+        <Content />
+        <p>
+          <a href="/contact" class="button button-primary">Contact us</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

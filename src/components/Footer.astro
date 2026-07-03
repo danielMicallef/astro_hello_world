@@ -1,0 +1,27 @@
+---
+import { getSite } from '../lib/site';
+
+const site = await getSite();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">{site.brand}</div>
+        <p>{site.tagline}</p>
+      </div>
+      <div class="footer-links">
+        <a href="/services">Services</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href={`mailto:${site.email}`}>Email</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>© {year} {site.copyright}. All rights reserved.</span>
+      <span>Built with Astro.</span>
+    </div>
+  </div>
+</footer>

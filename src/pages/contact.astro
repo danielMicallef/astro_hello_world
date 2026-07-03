@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSite, siteTitle } from '../lib/site';
+
+const site = await getSite();
+---
+
+<Layout title={siteTitle('Contact', site)}>
+  <section class="page-header">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Say hello.</h1>
+      <p>
+        This placeholder contact page keeps the route ready without wiring a
+        third-party form endpoint.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <form class="contact-form" aria-label="Placeholder contact form">
+        <label>
+          Name
+          <input type="text" name="name" placeholder="Your name" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="5" placeholder="Write a short message"></textarea>
+        </label>
+        <p class="form-note">
+          This demo form is not connected. Add your preferred form service when
+          adapting the starter.
+        </p>
+      </form>
+      <div class="content">
+        <h2>Email instead</h2>
+        <p>
+          Use the site config email as a safe default contact method while the
+          starter remains generic.
+        </p>
+        <a href={`mailto:${site.email}`} class="button button-primary">{site.email}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
